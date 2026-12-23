@@ -22,11 +22,11 @@ class _TodayHabitsState extends State<TodayHabits> {
   final Set<Habit> animatingHabits = {};
 
   Future<void> completeHabit(Habit habit) async {
-    if (habit.checked) return;
+    if (habit.completedToday) return;
 
     setState(() {
       animatingHabits.add(habit);
-      habit.checked = true;
+      habit.completedToday = true;
       habit.streak++;
     });
 
@@ -44,12 +44,12 @@ class _TodayHabitsState extends State<TodayHabits> {
     final colors = context.theme.colors;
 
     final uncheckedHabits = habits
-        .where((habit) => !habit.checked)
+        .where((habit) => !habit.completedToday)
         .toList();
 
     final displayedHabits = habits
         .where((habit) =>
-    !habit.checked || animatingHabits.contains(habit))
+    !habit.completedToday || animatingHabits.contains(habit))
         .take(2)
         .toList();
 
