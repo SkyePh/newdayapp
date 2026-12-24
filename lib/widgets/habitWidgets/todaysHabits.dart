@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:forui/forui.dart';
-import 'package:newday/data/habits.dart';
-import 'package:newday/models/habit.dart';
+import 'package:newday/database/database_helper.dart';
+import 'package:newday/models/habit/habit.dart';
 import 'package:newday/widgets/habitWidgets/habitCard.dart';
-
 
 //this is the homescreen habits section
 class TodayHabits extends StatefulWidget {
@@ -19,45 +18,87 @@ class TodayHabits extends StatefulWidget {
 }
 
 class _TodayHabitsState extends State<TodayHabits> {
-  final Set<Habit> animatingHabits = {};
+  //habits list
+  List<Habit> habits = [];
 
+  final Set<int> animatingHabits = {};
+
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    loadHabits();
+  }
+
+  //get
+  Future<void> loadHabits() async {
+    final loadedHabits = await DatabaseHelper.instance.getHabits();
+
+    if (!mounted) return;
+
+    setState(() {
+      habits = loadedHabits;
+      isLoading = false;
+    });
+  }
+
+  //complete a habit
   Future<void> completeHabit(Habit habit) async {
     if (habit.completedToday) return;
 
+    final updatedHabit = habit.copyWith(
+      completedToday: true,
+      streak: habit.isGood ? habit.streak + 1 : 0,
+      day: DateTime.now(),
+    );
+
     setState(() {
-      animatingHabits.add(habit);
-      habit.completedToday = true;
-      habit.streak++;
+      animatingHabits.add(habit.id!);
+
+      final index = habits.indexOf(habit);
+      habits[index] = updatedHabit;
     });
 
+    //push
+    final result = await DatabaseHelper.instance.updateHabit(updatedHabit);
+
+    print('Updated habit ID: ${updatedHabit.id}');
+    print('Database rows affected: $result');
+
+    //completion animation wait
     await Future.delayed(const Duration(milliseconds: 400));
 
     if (!mounted) return;
 
     setState(() {
-      animatingHabits.remove(habit);
+      animatingHabits.remove(habit.id!);
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.theme.colors;
-
-    final uncheckedHabits = habits
-        .where((habit) => !habit.completedToday)
-        .toList();
-
     final displayedHabits = habits
         .where((habit) =>
-    !habit.completedToday || animatingHabits.contains(habit))
+    !habit.completedToday ||
+        animatingHabits.contains(habit.id))
         .take(2)
         .toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        //if emtpy
-        if (displayedHabits.isEmpty)
+        //loading the data from db
+        if (isLoading)
+          const Padding(
+            padding: EdgeInsets.all(20),
+            child: Center(
+              child: CircularProgressIndicator(),
+            ),
+          )
+
+        //all habits completed
+        else if (displayedHabits.isEmpty)
           Container(
             padding: const EdgeInsets.all(20),
             child: const Column(
@@ -76,19 +117,20 @@ class _TodayHabitsState extends State<TodayHabits> {
                 ),
               ],
             ),
-          ),
+          )
 
-        //unchecked habits
-        ...displayedHabits.map(
-              (habit) => Padding(
-            key: ValueKey(habit.title),
-            padding: const EdgeInsets.only(bottom: 10),
-            child: HabitCard(
-              habit: habit,
-              onToggle: () => completeHabit(habit),
+        //display unchecked habits
+        else
+          ...displayedHabits.map(
+                (habit) => Padding(
+              key: ValueKey(habit.id),
+              padding: const EdgeInsets.only(bottom: 10),
+              child: HabitCard(
+                habit: habit,
+                onToggle: () => completeHabit(habit),
+              ),
             ),
           ),
-        ),
 
         const SizedBox(height: 4),
 

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:forui/forui.dart';
+import 'package:newday/database/database_helper.dart';
+import 'package:newday/services/habitService.dart';
 import 'package:newday/theme/theme.dart';
 import 'screens/homeScreen.dart';
 import 'screens/goalsScreen.dart';
@@ -7,9 +9,18 @@ import 'screens/habitsScreen.dart';
 import 'screens/profileScreen.dart';
 import 'screens/insightsScreen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized(); // needed before using plugins
+  await DatabaseHelper.instance.database;    // creates or opens the DB
+  // final db = await DatabaseHelper.instance.database;
+  // debugPrint('Database location: ${db.path}');
+
+  //update habits
+  await HabitService.rolloverHabits();
+
   runApp(const Application());
 }
+
 class Application extends StatefulWidget {
   const Application({super.key});
 
