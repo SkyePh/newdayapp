@@ -2359,3 +2359,92 @@ const Map<String, IconData> habitIcons = {
   'zoomIn': FLucideIcons.zoomIn,
   'zoomOut': FLucideIcons.zoomOut,
 };
+
+
+final Map<String, IconData> createHabitFormIcons = {
+  //health & wellbeing
+  'heart': FLucideIcons.heart,
+  'heartPulse': FLucideIcons.heartPulse,
+  'pill': FLucideIcons.pill,
+  'stethoscope': FLucideIcons.stethoscope,
+  'brain': FLucideIcons.brain,
+  'activity': FLucideIcons.activity,
+  'droplet': FLucideIcons.droplet,
+  'moon': FLucideIcons.moon,
+  'sun': FLucideIcons.sun,
+  'smile': FLucideIcons.smile,
+
+  //fitness & outdoors
+  'dumbbell': FLucideIcons.dumbbell,
+  'bike': FLucideIcons.bike,
+  'footprints': FLucideIcons.footprints,
+  'personStanding': FLucideIcons.personStanding,
+  'timer': FLucideIcons.timer,
+  'trophy': FLucideIcons.trophy,
+  'mountain': FLucideIcons.mountain,
+  'waves': FLucideIcons.waves,
+  'trees': FLucideIcons.trees,
+  'flame': FLucideIcons.flame,
+
+  //food & lifestyle
+  'apple': FLucideIcons.apple,
+  'utensils': FLucideIcons.utensils,
+  'coffee': FLucideIcons.coffee,
+  'glassWater': FLucideIcons.glassWater,
+  'cigaretteOff': FLucideIcons.cigaretteOff,
+  'salad': FLucideIcons.salad,
+  'banana': FLucideIcons.banana,
+  'chefHat': FLucideIcons.chefHat,
+  'bed': FLucideIcons.bed,
+  'showerHead': FLucideIcons.showerHead,
+
+  //learning & productivity
+  'bookOpen': FLucideIcons.bookOpen,
+  'book': FLucideIcons.book,
+  'graduationCap': FLucideIcons.graduationCap,
+  'pencil': FLucideIcons.pencil,
+  'notebookPen': FLucideIcons.notebookPen,
+  'languages': FLucideIcons.languages,
+  'laptop': FLucideIcons.laptop,
+  'target': FLucideIcons.target,
+  'calendarCheck': FLucideIcons.calendarCheck,
+  'listChecks': FLucideIcons.listChecks,
+
+  //daily routines
+  'house': FLucideIcons.house,
+  'wallet': FLucideIcons.wallet,
+  'piggyBank': FLucideIcons.piggyBank,
+  'handHeart': FLucideIcons.handHeart,
+  'users': FLucideIcons.users,
+  'sprout': FLucideIcons.sprout,
+  'music': FLucideIcons.music,
+  'camera': FLucideIcons.camera,
+  'smartphone': FLucideIcons.smartphone,
+};
+
+final Map<String, List<String>> createHabitFormCategories = {
+  'Health & wellbeing': [
+    'heart', 'heartPulse', 'pill', 'stethoscope', 'brain',
+    'activity', 'droplet', 'moon', 'sun', 'smile',
+  ],
+
+  'Fitness & outdoors': [
+    'dumbbell', 'bike', 'footprints', 'personStanding', 'timer',
+    'trophy', 'mountain', 'waves', 'trees', 'flame',
+  ],
+
+  'Food & lifestyle': [
+    'apple', 'utensils', 'coffee', 'glassWater', 'cigaretteOff',
+    'salad', 'banana', 'chefHat', 'bed', 'showerHead',
+  ],
+
+  'Learning & productivity': [
+    'bookOpen', 'book', 'graduationCap', 'pencil', 'notebookPen',
+    'languages', 'laptop', 'target', 'calendarCheck', 'listChecks',
+  ],
+
+  'Daily routines': [
+    'house', 'wallet', 'piggyBank', 'handHeart', 'users',
+    'sprout', 'music', 'camera', 'smartphone',
+  ],
+};
