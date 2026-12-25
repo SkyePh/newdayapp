@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:forui/forui.dart';
-import 'package:newday/models/habit.dart';
+import 'package:newday/models/habit/habit.dart';
 
 //this is a habit
 class HabitCard extends StatelessWidget {
@@ -16,7 +16,12 @@ class HabitCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.theme.colors;
+
     const green = Color(0xFF2E7D5B);
+    const red = Color(0xFFD9534F);
+
+    final accent = habit.isGood ? green : red;
+    final isActive = habit.isGood ? habit.completedToday : false;
 
     return Container(
       padding: const EdgeInsets.all(12),
@@ -27,19 +32,19 @@ class HabitCard extends StatelessWidget {
         children: [
           //icon
           AnimatedOpacity(
-            opacity: habit.checked ? 0.4 : 1.0,
+            opacity: habit.completedToday ? 0.4 : 1.0,
             duration: const Duration(milliseconds: 350),
             curve: Curves.easeInOut,
             child: Container(
               width: 46,
               height: 46,
               decoration: BoxDecoration(
-                color: green.withValues(alpha: 0.12),
+                color: accent.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(
                 habit.icon,
-                color: green,
+                color: accent,
                 size: 23,
               ),
             ),
@@ -50,7 +55,7 @@ class HabitCard extends StatelessWidget {
           //habit
           Expanded(
             child: AnimatedOpacity(
-              opacity: habit.checked ? 0.4 : 1.0,
+              opacity: habit.completedToday ? 0.4 : 1.0,
               duration: const Duration(milliseconds: 350),
               curve: Curves.easeInOut,
               child: Row(
@@ -61,7 +66,7 @@ class HabitCard extends StatelessWidget {
                     child: TweenAnimationBuilder<double>(
                       tween: Tween<double>(
                         begin: 0,
-                        end: habit.checked ? 1.0 : 0.0,
+                        end: habit.completedToday ? 1.0 : 0.0,
                       ),
                       duration: const Duration(milliseconds: 350),
                       curve: Curves.easeInOut,
@@ -138,32 +143,33 @@ class HabitCard extends StatelessWidget {
 
           const SizedBox(width: 12),
 
-          //check
           GestureDetector(
             onTap: onToggle,
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 180),
-              width: 26,
-              height: 26,
+              width: 30,
+              height: 30,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: habit.checked
-                    ? green
+                color: habit.isGood
+                    ? (habit.completedToday ? green : Colors.transparent)
                     : Colors.transparent,
                 border: Border.all(
-                  color: habit.checked
-                      ? green
-                      : colors.mutedForeground.withValues(alpha: 0.4),
+                  color: accent.withValues(
+                    alpha: habit.isGood && habit.completedToday ? 1.0 : 0.6,
+                  ),
                   width: 1.5,
                 ),
               ),
-              child: habit.checked
-                  ? const Icon(
-                FLucideIcons.check,
-                color: Colors.white,
+              child: Icon(
+                habit.isGood
+                    ? FLucideIcons.check
+                    : FLucideIcons.rotateCcw,
+                color: habit.isGood && habit.completedToday
+                    ? Colors.white
+                    : accent,
                 size: 16,
-              )
-                  : null,
+              ),
             ),
           ),
         ],
